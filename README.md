@@ -8,7 +8,7 @@ To reproduce: `python -m ragbench all` with Python 3.12 on a CPU and about 6 GB 
 
 Which open embedding model and which reranker should find German passages for an agent,
 when the models must run on own hardware, must be usable in a product, and must answer fast?
-This repository measures it: quality, licence, cost and speed, with the statistics to say which differences are real.
+This repository measures it: quality, license, cost and speed, with the statistics to say which differences are real.
 A smaller second part, ready but not yet run (see below), tests one open prompt-injection classifier on German and English inputs.
 
 ## Kurzfassung
@@ -27,13 +27,13 @@ Data: the 1025 questions of the GermanDPR test split against its 2876 passages. 
 
 ### Retrieval: three embedding models
 
-| Model | Params (M) | Licence for a product | nDCG@10 | Recall@10 | Recall@100 | MRR@10 | Corpus encode (s) | Passages/s | One query p50 / p95 (ms) | Peak RAM (GB) | Dims | Index float32 (MB) | Weights (GB) |
+| Model | Params (M) | License for a product | nDCG@10 | Recall@10 | Recall@100 | MRR@10 | Corpus encode (s) | Passages/s | One query p50 / p95 (ms) | Peak RAM (GB) | Dims | Index float32 (MB) | Weights (GB) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | e5-base | 278 | check | 80.3 | 98.6 | 100.0 | 74.3 | 814 | 3.5 | 58 / 74 | 2.67 | 768 | 8.8 | 1.11 |
 | e5-small | 118 | check | 78.9 | 97.9 | 99.8 | 72.7 | 215 | 13.4 | 23 / 29 | 1.71 | 384 | 4.4 | 0.47 |
 | minilm-paraphrase | 118 | yes | 64.1 | 84.3 | 96.3 | 57.6 | 110 | 26.1 | 34 / 54 | 1.35 | 384 | 4.4 | 0.47 |
 
-Percentages. "check" and "yes" are explained under Licences. Files: `results/retrieval/*.json`.
+Percentages. "check" and "yes" are explained under Licenses. Files: `results/retrieval/*.json`.
 
 | Comparison (A - B) | Metric | Queries | Difference (points) | 95 % interval, clustered | 95 % interval, per query | p (clustered) | Resolved? |
 |---|---|---|---|---|---|---|---|
@@ -125,22 +125,22 @@ None of them ran. On 25 November 2026 from about 12:50 until at least 13:30 (loc
 For the same reason granite-embedding-278m-multilingual and bge-m3 were not measured.
 `python -m ragbench all` runs everything once the files can be downloaded. In CI (`python -m ragbench smoke`, [CI run 46297984517](https://github.com/zuhalsicim/retrieval-model-choice/actions/runs/46297984517)), the rerank (`mmarco-minilm`) and guard (`protectai-v2`) steps run end to end on 8 queries and 8 texts; the full 300-query rerank and full guard split were not run on the local laptop (see Limits).
 
-## Licences
+## Licenses
 
-What each card says at the pinned revision (`ragbench/licences.py`). `python -m ragbench licences` fetched all 16 cards again on 25 November 2026 and found the same licence field and the same revision for every one (`results/licence-check.json`).
+What each card says at the pinned revision (`ragbench/licences.py`). `python -m ragbench licenses` fetched all 16 cards again on 25 November 2026 and found the same license field and the same revision for every one (`results/licence-check.json`).
 
 "Product use" is the verdict for a commercial product:
 
-- **yes**: the licence allows commercial use and the card names nothing that restricts it.
-- **check**: the licence allows commercial use, but the card itself says the model was trained on data whose own terms are non-commercial. Whether that binds the model is a legal question; it needs legal review before product use.
-- **no**: the licence forbids commercial use. Such a model is out, however well it scores.
+- **yes**: the license allows commercial use and the card names nothing that restricts it.
+- **check**: the license allows commercial use, but the card itself says the model was trained on data whose own terms are non-commercial. Whether that binds the model is a legal question; it needs legal review before product use.
+- **no**: the license forbids commercial use. Such a model is out, however well it scores.
 
-| Repository | Revision | Licence on the card | Product use | Measured | Note |
+| Repository | Revision | License on the card | Product use | Measured | Note |
 |---|---|---|---|---|---|
 | `intfloat/multilingual-e5-small` | `614241f622` | mit | check | yes | The card lists MS MARCO (500k pairs) in its supervised fine-tuning data. The MS MARCO datasets are intended for non-commercial research purposes only (https://microsoft.github.io/msmarco/, section Terms and Conditions, read 25 Nov 2026). |
 | `intfloat/multilingual-e5-base` | `d128750597` | mit | check | yes | Same training data table as e5-small, with MS MARCO. |
 | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | `e8f8c21122` | apache-2.0 | yes | yes | The card does not name its training data. A paraphrase model, not trained for search. |
-| `ibm-granite/granite-embedding-278m-multilingual` | `a9cb533849` | apache-2.0 | yes | planned; download failed | The card lists its training data and says it leaves MS MARCO out because of its licence. |
+| `ibm-granite/granite-embedding-278m-multilingual` | `a9cb533849` | apache-2.0 | yes | planned; download failed | The card lists its training data and says it leaves MS MARCO out because of its license. |
 | `BAAI/bge-m3` | `5617a9f61b` | mit | yes | planned; download failed | The card links its fine-tuning data (Shitao/bge-m3-data); that data was not audited here. |
 | `Alibaba-NLP/gte-multilingual-base` | `6dde5e2ebc` | apache-2.0 | yes | no | Not measured, for time. At this revision it no longer needs remote code (model_type gte). |
 | `jinaai/jina-embeddings-v2-base-de` | `3f9eede875` | apache-2.0 | yes | no | Not measured: it loads Python code from another repository (jinaai/jina-bert-implementation) with trust_remote_code, which this benchmark does not run without a code review. |
@@ -150,21 +150,21 @@ What each card says at the pinned revision (`ragbench/licences.py`). `python -m 
 | `jinaai/jina-reranker-v2-base-multilingual` | `9cfeff2df7` | cc-by-nc-4.0 | no | no | Non-commercial, and it needs trust_remote_code. Screened out before any compute was spent. |
 | `protectai/deberta-v3-base-prompt-injection-v2` | `90c9989b1a` | apache-2.0 | yes | planned; download failed | English only by its own card, and the project is archived (no further updates). |
 | `deepset/deberta-v3-base-injection` | `80dda00d0b` | mit | yes | no | Not measured: it was trained on deepset/prompt-injections, the evaluation data here. Its card reports accuracy 0.9914 on its evaluation set, which is 115 of 116, the size of the test split; so the test split was seen during training and gives no independent figure. |
-| `meta-llama/Llama-Prompt-Guard-2-86M` | `a8ded8e697` | other (llama4) | check | no | Gated: card and weights need an account that accepts Meta's licence first. Not done here. |
+| `meta-llama/Llama-Prompt-Guard-2-86M` | `a8ded8e697` | other (llama4) | check | no | Gated: card and weights need an account that accepts Meta's license first. Not done here. |
 | `deepset/germandpr` | `5129d02422` | cc-by-4.0 | yes | yes | Attribution required. The card's loader points to a zip on S3 that returns 404; the data comes from the Hub's Parquet conversion (refs/convert/parquet). |
-| `deepset/prompt-injections` | `4f61ecb038` | apache-2.0 | yes | yes | The card states two licences: apache-2.0 at the top, cc-by-4.0 inside dataset_info. Both allow commercial use; CC BY 4.0 adds attribution. |
+| `deepset/prompt-injections` | `4f61ecb038` | apache-2.0 | yes | yes | The card states two licenses: apache-2.0 at the top, cc-by-4.0 inside dataset_info. Both allow commercial use; CC BY 4.0 adds attribution. |
 
 The findings that change a decision:
 
-- **The two e5 models are MIT, but their own card lists MS MARCO in the fine-tuning data.** The MS MARCO terms say: "The MS MARCO datasets are intended for non-commercial research purposes only". The card licence alone would have said "go".
+- **The two e5 models are MIT, but their own card lists MS MARCO in the fine-tuning data.** The MS MARCO terms say: "The MS MARCO datasets are intended for non-commercial research purposes only". The card license alone would have said "go".
 - **The mMARCO cross-encoder is Apache-2.0, and its card says it was trained on a machine translation of MS MARCO.** Same question.
-- **granite-embedding-278m-multilingual says the opposite on its card:** it left MS MARCO out of its training data because of the licence. That makes it the model to measure next.
+- **granite-embedding-278m-multilingual says the opposite on its card:** it left MS MARCO out of its training data because of the license. That makes it the model to measure next.
 - **jina-embeddings-v3 and jina-reranker-v2-base-multilingual are CC BY-NC 4.0.** The jina-v3 card says this applies to use "on-premises within your company" too. They were screened out before any compute was spent.
 - **protectai/deberta-v3-base-prompt-injection-v2 is English only by its own card, and the project is archived.** For German input that is a reason to look elsewhere before measuring.
 - **deepset/deberta-v3-base-injection was trained on the evaluation data.** Its card reports accuracy 0.9914 on its evaluation set; 115 of 116 is 0.9914, and the test split of deepset/prompt-injections has 116 rows. A score on that split would not be an independent figure, so the model was not planned for this test.
-- **Llama-Prompt-Guard-2-86M is gated** under Meta's Llama 4 licence; card and weights need an account that accepts it first.
+- **Llama-Prompt-Guard-2-86M is gated** under Meta's Llama 4 license; card and weights need an account that accepts it first.
 - **GermanDPR's own loader is broken.** It points to a zip file on S3 that answers 404. Only the Hub's Parquet conversion is left, and that is what this benchmark pins and checks.
-- **The deepset/prompt-injections card states two licences** (apache-2.0 at the top, cc-by-4.0 inside `dataset_info`). Both allow commercial use; CC BY 4.0 adds attribution.
+- **The deepset/prompt-injections card states two licenses** (apache-2.0 at the top, cc-by-4.0 inside `dataset_info`). Both allow commercial use; CC BY 4.0 adds attribution.
 
 ## Entscheidungsgrundlage (decision summary)
 
@@ -221,7 +221,7 @@ Only models that load with the standard code of `transformers` and `sentence-tra
 | mmarco-minilm | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` | 118 M | | no, download failed | cross-encoder, planned on 300 queries |
 | protectai-v2 | `protectai/deberta-v3-base-prompt-injection-v2` | 184 M | | no, download failed | prompt-injection classifier |
 
-Models that were considered and left out on purpose are in the licence table, with the reason.
+Models that were considered and left out on purpose are in the license table, with the reason.
 
 All embedding vectors are normalized; search is the dot product over all passages (exact, no approximate index).
 Passages are cut at 512 tokens (128 for minilm-paraphrase).
@@ -281,7 +281,7 @@ pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-dev.txt
 python -m ragbench prepare        # optional: rebuilds data/ and must give the same SHA-256 sums
 python -m ragbench all            # every model, comparisons, tables
-python -m ragbench licences       # fetches every card again and checks the licence field
+python -m ragbench licenses       # fetches every card again and checks the license field
 pytest
 ruff check . && ruff format --check .
 ```
@@ -304,19 +304,19 @@ CI (`.github/workflows/ci.yml`) runs lint, strict static type checks, module-bou
 | `ragbench/run_quant.py` | float32, int8 and binary versions of the stored vectors. |
 | `ragbench/run_guard.py` | The prompt-injection classifier, one text at a time. |
 | `ragbench/language.py` | A small word-list guess: German or English. |
-| `ragbench/licences.py` | The licence table and the script that checks it against the cards. |
+| `ragbench/licences.py` | The license table and the script that checks it against the cards. |
 | `ragbench/compare.py` | All paired comparisons, written to `results/comparisons.json`. |
 | `ragbench/report.py` | Prints the README tables from the result files. |
 | `ragbench/__main__.py` | The command line. |
 | `data/germandpr-test/` | The derived test data and its manifest. |
-| `results/` | One JSON file per run, with per-query values; `comparisons.json`; `licence-check.json`; `pip-freeze.txt`. |
+| `results/` | One JSON file per run, with per-query values; `comparisons.json`; `license-check.json`; `pip-freeze.txt`. |
 | `tests/` | Unit tests for metrics, statistics, search, data building and the language guess. |
 
-## Sources and licences
+## Sources and licenses
 
 - Code in this repository: MIT, see `LICENSE`.
 - GermanDPR: Möller, Risch, Pietsch, *GermanQuAD and GermanDPR: Improving Non-English Question Answering and Passage Retrieval*, 2021, <https://arxiv.org/abs/2104.12741>. CC BY 4.0. The files in `data/germandpr-test/` are derived from its test split: passages deduplicated and given ids, questions numbered, one relevance label per question. Nothing else is changed.
-- deepset/prompt-injections: card states Apache-2.0 and CC BY 4.0 (see the licence table). This repository contains none of its texts; the result file holds row ids, labels and decisions only.
-- The models: see the licence table. This repository contains no model weights.
+- deepset/prompt-injections: card states Apache-2.0 and CC BY 4.0 (see the license table). This repository contains none of its texts; the result file holds row ids, labels and decisions only.
+- The models: see the license table. This repository contains no model weights.
 
 **Author:** [Zuhal Karadavut (Zuhal Sicim · @zuhalsicim)](https://zuhalsicimkaradavut.com)
